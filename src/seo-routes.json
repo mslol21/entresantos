@@ -1,0 +1,30 @@
+{
+  "/": {
+    "title": "Ateliê Entre Santos | Terços Artesanais e de Devoção",
+    "description": "Terços artesanais católicos, peças personalizadas e terços de noiva feitos à mão. Explore o catálogo do Ateliê Entre Santos."
+  },
+  "/loja": {
+    "title": "Loja de Terços e Artigos Católicos | Ateliê Entre Santos",
+    "description": "Conheça o catálogo de terços, pulseiras e acessórios de fé do Ateliê Entre Santos."
+  },
+  "/colecoes": {
+    "title": "Coleções de artigos de fé | Ateliê Entre Santos",
+    "description": "Explore as coleções artesanais do Ateliê Entre Santos, inspiradas em histórias de fé e devoção."
+  },
+  "/personalize": {
+    "title": "Terços Personalizados com Nome | Ateliê Entre Santos",
+    "description": "Conheça as opções de personalização de peças artesanais e monte seu terço pelo site."
+  },
+  "/momentos-de-fe": {
+    "title": "Presentes para Momentos de Fé | Ateliê Entre Santos",
+    "description": "Conheça opções de peças artesanais para batismo, comunhão, crisma e matrimônio."
+  },
+  "/nossa-historia": {
+    "title": "Nossa História | Ateliê Entre Santos",
+    "description": "Conheça a história do Ateliê Entre Santos e o trabalho artesanal por trás de suas peças de fé."
+  },
+  "/colecoes/guardioes-da-fe": {
+    "title": "Guardiões da Fé | Ateliê Entre Santos",
+    "description": "Conheça a coleção inspirada nos santos guardiões e suas histórias de fé."
+  }
+}

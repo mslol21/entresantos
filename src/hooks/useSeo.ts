@@ -1,43 +1,49 @@
 import { useEffect } from 'react';
 
 interface SeoProps {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   canonical?: string;
+  noIndex?: boolean;
+  image?: string;
 }
 
-export function useSeo({ title, description, canonical }: SeoProps) {
+const SITE_BASE = 'https://entresantos.konnexy.com.br';
+const DEFAULT_IMAGE = SITE_BASE + '/og-image.png';
+
+function updateMeta(key: 'name' | 'property', name: string, value: string | undefined) {
+  let tag = document.querySelector<HTMLMetaElement>(`meta[${key}="${name}"]`);
+  if (!value) { tag?.remove(); return; }
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(key, name);
+    document.head.appendChild(tag);
+  }
+  tag.content = value;
+}
+
+export function useSeo({ title, description, canonical, noIndex = false, image = DEFAULT_IMAGE }: SeoProps) {
   useEffect(() => {
-    if (title) {
-      document.title = title;
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', title);
-      const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-      if (twitterTitle) twitterTitle.setAttribute('content', title);
-    }
-
-    if (description) {
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', description);
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', description);
-      const twitterDesc = document.querySelector('meta[property="twitter:description"]');
-      if (twitterDesc) twitterDesc.setAttribute('content', description);
-    }
-
+    document.title = title;
+    updateMeta('name', 'title', title);
+    updateMeta('name', 'description', description);
+    updateMeta('name', 'robots', noIndex ? 'noindex, follow' : 'index, follow');
+    updateMeta('property', 'og:title', title);
+    updateMeta('property', 'og:description', description);
+    updateMeta('name', 'twitter:title', title);
+    updateMeta('name', 'twitter:description', description);
+    updateMeta('property', 'og:image', image);
+    updateMeta('name', 'twitter:image', image);
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
-      let linkCanonical = document.querySelector('link[rel="canonical"]');
-      if (!linkCanonical) {
-        linkCanonical = document.createElement('link');
-        linkCanonical.setAttribute('rel', 'canonical');
-        document.head.appendChild(linkCanonical);
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'canonical';
+        document.head.appendChild(link);
       }
-      linkCanonical.setAttribute('href', canonical);
-
-      const ogUrl = document.querySelector('meta[property="og:url"]');
-      if (ogUrl) ogUrl.setAttribute('content', canonical);
-      const twitterUrl = document.querySelector('meta[property="twitter:url"]');
-      if (twitterUrl) twitterUrl.setAttribute('content', canonical);
-    }
-  }, [title, description, canonical]);
+      link.href = canonical;
+    } else link?.remove();
+    updateMeta('property', 'og:url', canonical);
+    updateMeta('name', 'twitter:url', canonical);
+  }, [title, description, canonical, noIndex, image]);
 }

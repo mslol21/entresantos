@@ -6,6 +6,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { FixedFooter } from './components/FixedFooter';
 import { useData } from './context/DataContext';
 import { useCart } from './context/CartContext';
+import { RouteSeo } from './components/RouteSeo';
 
 // Lazy load all pages for performance
 const Home = React.lazy(() => import('./pages/Home'));
@@ -63,6 +64,8 @@ function App() {
   );
 
   return (
+    <>
+    <RouteSeo />
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={pageSuspense(<Home />)} />
@@ -83,6 +86,7 @@ function App() {
         </Suspense>
       } />
     </Routes>
+    </>
   );
 }
 
