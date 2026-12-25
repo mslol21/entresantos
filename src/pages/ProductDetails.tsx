@@ -52,19 +52,16 @@ export const ProductDetails: React.FC = () => {
   }, [id]);
 
   useEffect(() => {
-    if (product) {
+    if (product && product.isActive !== false) {
+      // Não anunciar disponibilidade, frete ou preço estruturado quando as variações não estão confirmadas.
       const schemaData = {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: product.name,
         image: product.image,
         description: product.description,
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'BRL',
-          price: product.price,
-          availability: 'https://schema.org/InStock',
-        },
+        brand: { '@type': 'Brand', name: 'Ateliê Entre Santos' },
+        url: 'https://entresantos.konnexy.com.br/produto/' + encodeURIComponent(product.id),
       };
 
       const script = document.createElement('script');

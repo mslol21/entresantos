@@ -8,7 +8,6 @@ import { useData } from '../context/DataContext';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryCards } from '../components/CategoryCards';
 import { TrustSection } from '../components/TrustSection';
-import { useSeo } from '../hooks/useSeo';
 import { 
   RosaryVectorIcon, 
   BraceletVectorIcon, 
@@ -99,7 +98,7 @@ const StorefrontExplorer: React.FC = () => {
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           <div>
             <h1 className="font-serif font-bold text-3xl sm:text-4xl text-navy leading-tight">
-              Encontre sua peça de fé
+              Terços artesanais e presentes de fé
             </h1>
             <p className="text-xs sm:text-sm text-navy/60 mt-1">
               Explore terços, pulseiras, dezenas e peças exclusivas feitas especialmente para você.
@@ -456,11 +455,6 @@ const MomentosTeaser: React.FC = () => {
 // PÁGINA PRINCIPAL (HOME)
 // -------------------------------------------------------------------
 const Home: React.FC = () => {
-  useSeo({
-    title: 'Ateliê Entre Santos | Terços Artesanais e de Devoção',
-    description: 'Terços artesanais católicos, peças personalizadas e terços de noiva feitos à mão com oração e carinho. Encomende online. Entregamos para todo o Brasil!',
-    canonical: 'https://entresantos.konnexy.com.br/'
-  });
 
   return (
     <div className="pt-[4.75rem] md:pt-[5.25rem] min-h-screen space-y-0">
@@ -478,6 +472,24 @@ const Home: React.FC = () => {
 
       {/* 6. Garantia e Confiança */}
       <TrustSection />
+
+      <section className="py-16 px-4 bg-cream/60" aria-labelledby="duvidas-atelie">
+        <div className="max-w-4xl mx-auto space-y-5">
+          <h2 id="duvidas-atelie" className="font-serif font-bold text-3xl text-navy">Dúvidas sobre o catálogo</h2>
+          <details className="bg-white rounded-2xl p-5 border border-gold/20">
+            <summary className="font-bold text-navy cursor-pointer">Como encontro peças disponíveis?</summary>
+            <p className="mt-3 text-navy/70">Explore a <Link to="/loja" className="underline">loja</Link> e use os filtros de categoria e disponibilidade. Consulte os detalhes de cada peça.</p>
+          </details>
+          <details className="bg-white rounded-2xl p-5 border border-gold/20">
+            <summary className="font-bold text-navy cursor-pointer">Posso personalizar um terço?</summary>
+            <p className="mt-3 text-navy/70">Na <Link to="/personalize" className="underline">área de personalização</Link>, escolha as opções apresentadas para montar sua peça e conferir os detalhes.</p>
+          </details>
+          <details className="bg-white rounded-2xl p-5 border border-gold/20">
+            <summary className="font-bold text-navy cursor-pointer">Há opções para ocasiões religiosas?</summary>
+            <p className="mt-3 text-navy/70">A seção <Link to="/momentos-de-fe" className="underline">Momentos de Fé</Link> reúne sugestões para batismo, primeira comunhão, crisma e casamento.</p>
+          </details>
+        </div>
+      </section>
     </div>
   );
 };

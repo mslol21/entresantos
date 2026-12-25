@@ -1,5 +1,68 @@
 {
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/loja",
+      "destination": "/loja/index.html"
+    },
+    {
+      "source": "/colecoes",
+      "destination": "/colecoes/index.html"
+    },
+    {
+      "source": "/personalize",
+      "destination": "/personalize/index.html"
+    },
+    {
+      "source": "/momentos-de-fe",
+      "destination": "/momentos-de-fe/index.html"
+    },
+    {
+      "source": "/nossa-historia",
+      "destination": "/nossa-historia/index.html"
+    },
+    {
+      "source": "/colecoes/guardioes-da-fe",
+      "destination": "/colecoes/guardioes-da-fe/index.html"
+    },
+    {
+      "source": "/monte-seu-terco",
+      "destination": "/personalize/index.html"
+    },
+    {
+      "source": "/produto/:id",
+      "destination": "/catalog-shell.html"
+    },
+    {
+      "source": "/colecoes/:slug",
+      "destination": "/catalog-shell.html"
+    },
+    {
+      "source": "/santos/:slug",
+      "destination": "/catalog-shell.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/unlisted-shell.html"
+    }
   ]
 }
